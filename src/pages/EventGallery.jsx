@@ -19,7 +19,7 @@ const EventGallery = () => {
 
     const fetchPhotos = async () => {
         try {
-            const res = await fetch('http://localhost:5000/api/gallery');
+            const res = await fetch('https://minor-vt.onrender.com/api/gallery');
             const data = await res.json();
             if (data.success) {
                 setPhotos(data.data);
@@ -63,7 +63,7 @@ const EventGallery = () => {
                 formData.append('image', selectedFile);
 
                 const token = localStorage.getItem('token');
-                const uploadRes = await fetch('http://localhost:5000/api/upload', {
+                const uploadRes = await fetch('https://minor-vt.onrender.com/api/upload', {
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
@@ -86,7 +86,7 @@ const EventGallery = () => {
             };
 
             const token = localStorage.getItem('token');
-            const res = await fetch('http://localhost:5000/api/gallery', {
+            const res = await fetch('https://minor-vt.onrender.com/api/gallery', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -119,7 +119,7 @@ const EventGallery = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5000/api/gallery/${id}`, {
+            const res = await fetch(`https://minor-vt.onrender.com/api/gallery/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });

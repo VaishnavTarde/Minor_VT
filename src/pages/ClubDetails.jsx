@@ -363,7 +363,7 @@ const ClubDetails = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch('http://localhost:5000/api/upload', {
+            const response = await fetch('https://minor-vt.onrender.com/api/upload', {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`

@@ -41,7 +41,7 @@ const ImageSlider = () => {
 
     const fetchSlides = async () => {
         try {
-            const res = await fetch('http://localhost:5000/api/slider');
+            const res = await fetch('https://minor-vt.onrender.com/api/slider');
             const data = await res.json();
             if (data.success) {
                 setSlides(data.data);
@@ -97,7 +97,7 @@ const ImageSlider = () => {
                     setUploading(false);
                     return;
                 }
-                const uploadRes = await fetch('http://localhost:5000/api/upload', {
+                const uploadRes = await fetch('https://minor-vt.onrender.com/api/upload', {
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
@@ -131,7 +131,7 @@ const ImageSlider = () => {
 
             // Add Slide to DB
             const token = localStorage.getItem('token');
-            const res = await fetch('http://localhost:5000/api/slider', {
+            const res = await fetch('https://minor-vt.onrender.com/api/slider', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -187,7 +187,7 @@ const ImageSlider = () => {
         if (!window.confirm("Are you sure you want to remove this slide?")) return;
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5000/api/slider/${id}`, {
+            const res = await fetch(`https://minor-vt.onrender.com/api/slider/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
